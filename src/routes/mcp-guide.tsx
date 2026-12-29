@@ -88,7 +88,7 @@ function McpGuidePage() {
     if (typeof window !== 'undefined' && window.location?.origin) {
       return `${window.location.origin.replace(/\/+$/, '')}/mcp`
     }
-    return 'https://ai-pose-gallery.anhao.app/mcp'
+    return 'https://pose.321.market/mcp'
   }, [])
 
   const [activeTab, setActiveTab] = useState<ClientTab>('codex')

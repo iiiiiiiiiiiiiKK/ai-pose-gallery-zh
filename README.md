@@ -16,8 +16,8 @@
 
 </details>
 
-**在线演示：** <https://ai-pose-gallery.anhao.app/>
-**Remote MCP 端点（零安装直连）：** `https://ai-pose-gallery.anhao.app/mcp`（详见下方 [Remote MCP 接入指南](#remote-mcp-接入零安装连接图库数据) 或网页端 `/mcp-guide`）
+**在线演示：** <https://pose.321.market/>
+**Remote MCP 端点（零安装直连）：** `https://pose.321.market/mcp`（详见下方 [Remote MCP 接入指南](#remote-mcp-接入零安装连接图库数据) 或网页端 `/mcp-guide`）
 **原始站点：**
 - 姿势库（白模）：<https://ai-pose-gallery.pages.dev/>
 - 姿势深度图库（Depth）：<https://ai-pose-depth-gallery.pages.dev/>
@@ -120,7 +120,7 @@
 
 本站提供公开、只读、免 API Key 的 **Remote MCP（Model Context Protocol · Streamable HTTP）** 服务，让外部 AI 客户端和 Agent 直接检索全站 **7,162+ 条角色卡 / 姿势 / 服装 / 人像** 参考数据与高清图片链接，并自动组装多图生图 Prompt。
 
-- **线上端点**：`https://ai-pose-gallery.anhao.app/mcp`（同时兼容 `/api/mcp`）
+- **线上端点**：`https://pose.321.market/mcp`（同时兼容 `/api/mcp`）
 - **本地开发端点**：`http://localhost:5173/mcp`（运行 `pnpm dev` 自动挂载）
 - **传输协议**：无状态 Streamable HTTP（兼容 MCP `2025-11-25` / `2025-06-18` / `2025-03-26` / `2024-11-05`），支持 CORS
 - **默认安全策略**：默认开启 **SFW 安全模式**（隐藏 18+ 姿势与服装），支持中 / 英双语检索，所有工具均为只读（`readOnlyHint: true`）
@@ -130,20 +130,20 @@
 #### 1) Codex（OpenAI Codex CLI / App / IDE）
 
 ```bash
-codex mcp add ai-pose-gallery --url https://ai-pose-gallery.anhao.app/mcp
+codex mcp add ai-pose-gallery --url https://pose.321.market/mcp
 ```
 
 或手动写入 `~/.codex/config.toml`：
 
 ```toml
 [mcp_servers.ai-pose-gallery]
-url = "https://ai-pose-gallery.anhao.app/mcp"
+url = "https://pose.321.market/mcp"
 ```
 
 #### 2) Claude Code
 
 ```bash
-claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.app/mcp
+claude mcp add --transport http ai-pose-gallery https://pose.321.market/mcp
 ```
 
 #### 3) Antigravity
@@ -154,7 +154,7 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
 {
   "mcpServers": {
     "ai-pose-gallery": {
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://pose.321.market/mcp"
     }
   }
 }
@@ -169,7 +169,7 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
   "mcpServers": {
     "ai-pose-gallery": {
       "type": "http",
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://pose.321.market/mcp"
     }
   }
 }
@@ -186,22 +186,22 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
 {
   "mcpServers": {
     "ai-pose-gallery": {
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://pose.321.market/mcp"
     }
   }
 }
 ```
 
-> Claude Desktop 可直接在 **Settings → Connectors → Add custom connector** 粘贴 `https://ai-pose-gallery.anhao.app/mcp`（无需 OAuth 或 API Key）。
+> Claude Desktop 可直接在 **Settings → Connectors → Add custom connector** 粘贴 `https://pose.321.market/mcp`（无需 OAuth 或 API Key）。
 
 #### `curl` 快速自检
 
 ```bash
 # 1. 查看服务元信息与工具清单
-curl -s https://ai-pose-gallery.anhao.app/mcp
+curl -s https://pose.321.market/mcp
 
 # 2. 调用工具：检索国风旗袍角色卡
-curl -s -X POST https://ai-pose-gallery.anhao.app/mcp \
+curl -s -X POST https://pose.321.market/mcp \
   -H "Content-Type: application/json" \
   -d '{
     "jsonrpc": "2.0",
@@ -250,7 +250,7 @@ curl -s -X POST https://ai-pose-gallery.anhao.app/mcp \
 
 ```bash
 cd /path/to/ComfyUI/custom_nodes
-git clone --depth 1 https://github.com/anhao/ai-pose-gallery-zh.git
+git clone --depth 1 https://github.com/iiiiiiiiiiiiiKK/ai-pose-gallery-zh.git
 ```
 
 重启 ComfyUI 后：
@@ -416,7 +416,7 @@ npx wrangler deploy
 | `portrait-reference` | 1,499 | 人像：正脸参考・造型氛围，按发长 / 51 种发型检索 |
 
 ```bash
-git clone --depth 1 https://github.com/anhao/ai-pose-gallery-zh.git ~/ai-pose-gallery-zh
+git clone --depth 1 https://github.com/iiiiiiiiiiiiiKK/ai-pose-gallery-zh.git ~/ai-pose-gallery-zh
 mkdir -p ~/.claude/skills
 for d in ~/ai-pose-gallery-zh/skills/*-reference*; do ln -s "$d" ~/.claude/skills/; done
 ```

@@ -16,8 +16,8 @@
 
 </details>
 
-**온라인 데모:** <https://ai-pose-gallery.anhao.app/>
-**Remote MCP 엔드포인트(설치 없이 바로 연결):** `https://ai-pose-gallery.anhao.app/mcp` (아래 [Remote MCP 연결 가이드](#remote-mcp-연결설치-없이-갤러리-데이터-사용) 또는 웹의 `/mcp-guide` 참고)
+**온라인 데모:** <https://pose.321.market/>
+**Remote MCP 엔드포인트(설치 없이 바로 연결):** `https://pose.321.market/mcp` (아래 [Remote MCP 연결 가이드](#remote-mcp-연결설치-없이-갤러리-데이터-사용) 또는 웹의 `/mcp-guide` 참고)
 **원본 사이트:**
 - 포즈 라이브러리(마네킹): <https://ai-pose-gallery.pages.dev/>
 - 포즈 뎁스 맵 라이브러리(Depth): <https://ai-pose-depth-gallery.pages.dev/>
@@ -119,7 +119,7 @@
 
 이 사이트는 공개된 읽기 전용 **Remote MCP(Model Context Protocol · Streamable HTTP)** 서비스를 운영하며 API Key는 필요 없습니다. 외부 AI 클라이언트와 Agent가 **7,162건 이상의 캐릭터 카드 / 포즈 / 의상 / 인물** 데이터와 고화질 이미지 링크를 직접 검색할 수 있습니다. 여러 이미지를 참고하는 생성 프롬프트도 자동으로 조립할 수 있습니다.
 
-- **온라인 엔드포인트**: `https://ai-pose-gallery.anhao.app/mcp` (`/api/mcp` 도 호환)
+- **온라인 엔드포인트**: `https://pose.321.market/mcp` (`/api/mcp` 도 호환)
 - **로컬 개발 엔드포인트**: `http://localhost:5173/mcp` (`pnpm dev` 실행 시 자동 마운트)
 - **전송 프로토콜**: 무상태 Streamable HTTP(MCP `2025-11-25` / `2025-06-18` / `2025-03-26` / `2024-11-05` 호환), CORS 지원
 - **기본 보안 정책**: **SFW 안전 모드**가 기본으로 켜져 있습니다(18+ 포즈와 의상 숨김). 검색은 중국어/영어로 하며 모든 도구는 읽기 전용입니다(`readOnlyHint: true`).
@@ -129,20 +129,20 @@
 #### 1) Codex(OpenAI Codex CLI / App / IDE)
 
 ```bash
-codex mcp add ai-pose-gallery --url https://ai-pose-gallery.anhao.app/mcp
+codex mcp add ai-pose-gallery --url https://pose.321.market/mcp
 ```
 
 또는 `~/.codex/config.toml` 에 직접 작성합니다.
 
 ```toml
 [mcp_servers.ai-pose-gallery]
-url = "https://ai-pose-gallery.anhao.app/mcp"
+url = "https://pose.321.market/mcp"
 ```
 
 #### 2) Claude Code
 
 ```bash
-claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.app/mcp
+claude mcp add --transport http ai-pose-gallery https://pose.321.market/mcp
 ```
 
 #### 3) Antigravity
@@ -153,7 +153,7 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
 {
   "mcpServers": {
     "ai-pose-gallery": {
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://pose.321.market/mcp"
     }
   }
 }
@@ -168,7 +168,7 @@ claude mcp add --transport http ai-pose-gallery https://ai-pose-gallery.anhao.ap
   "mcpServers": {
     "ai-pose-gallery": {
       "type": "http",
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://pose.321.market/mcp"
     }
   }
 }
@@ -185,22 +185,22 @@ MCP JSON 설정에 다음을 추가합니다.
 {
   "mcpServers": {
     "ai-pose-gallery": {
-      "url": "https://ai-pose-gallery.anhao.app/mcp"
+      "url": "https://pose.321.market/mcp"
     }
   }
 }
 ```
 
-> Claude Desktop은 **Settings → Connectors → Add custom connector** 에 `https://ai-pose-gallery.anhao.app/mcp` 를 붙여 넣으면 됩니다(OAuth나 API Key 불필요).
+> Claude Desktop은 **Settings → Connectors → Add custom connector** 에 `https://pose.321.market/mcp` 를 붙여 넣으면 됩니다(OAuth나 API Key 불필요).
 
 #### `curl` 로 빠르게 확인하기
 
 ```bash
 # 1. 서비스 메타 정보와 도구 목록 확인
-curl -s https://ai-pose-gallery.anhao.app/mcp
+curl -s https://pose.321.market/mcp
 
 # 2. 도구 호출: 중국풍 치파오 캐릭터 카드 검색 (검색어는 중국어 또는 영어)
-curl -s -X POST https://ai-pose-gallery.anhao.app/mcp \
+curl -s -X POST https://pose.321.market/mcp \
   -H "Content-Type: application/json" \
   -d '{
     "jsonrpc": "2.0",
@@ -249,7 +249,7 @@ curl -s -X POST https://ai-pose-gallery.anhao.app/mcp \
 
 ```bash
 cd /path/to/ComfyUI/custom_nodes
-git clone --depth 1 https://github.com/anhao/ai-pose-gallery-zh.git
+git clone --depth 1 https://github.com/iiiiiiiiiiiiiKK/ai-pose-gallery-zh.git
 ```
 
 ComfyUI를 다시 시작한 뒤:
@@ -416,7 +416,7 @@ Cloudflare Dashboard에서 GitHub를 연결해 Workers를 자동 빌드하는 �
 | `portrait-reference` | 1,499 | 인물: 정면 얼굴·스타일/분위기, 머리 길이 / 51가지 헤어스타일로 검색 |
 
 ```bash
-git clone --depth 1 https://github.com/anhao/ai-pose-gallery-zh.git ~/ai-pose-gallery-zh
+git clone --depth 1 https://github.com/iiiiiiiiiiiiiKK/ai-pose-gallery-zh.git ~/ai-pose-gallery-zh
 mkdir -p ~/.claude/skills
 for d in ~/ai-pose-gallery-zh/skills/*-reference*; do ln -s "$d" ~/.claude/skills/; done
 ```

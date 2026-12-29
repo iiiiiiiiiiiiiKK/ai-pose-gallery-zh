@@ -255,7 +255,7 @@ function McpGuidePage() {
         desc={t('通过标准 Streamable HTTP MCP 协议连接本站 7,162+ 角色卡 / 姿势 / 服装 / 人像参考库，无需下载本地素材、无需 API Key，默认开启 SFW 安全模式。')}
         className="@lg/section:grid-cols-1"
       >
-        <div className="space-y-3 rounded-2xl bg-background p-4">
+        <div className="min-w-0 max-w-full space-y-3 rounded-2xl bg-background p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="secondary" className="font-mono text-[11px]">Streamable HTTP</Badge>
@@ -313,7 +313,7 @@ function McpGuidePage() {
         desc={t('支持 Codex、Claude Code、Antigravity、WorkBuddy、Cursor 等主流 AI 编程与对话工具，复制下方配置即可直接使用。')}
         className="@lg/section:grid-cols-1"
       >
-        <div className="space-y-3 rounded-2xl bg-background p-4">
+        <div className="min-w-0 max-w-full space-y-3 rounded-2xl bg-background p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-1.5">
               {CLIENT_TABS.map((tab) => (
@@ -343,14 +343,14 @@ function McpGuidePage() {
             </Button>
           </div>
 
-          <p className="text-xs leading-relaxed text-muted-foreground">{currentSnippet.hint}</p>
+          <p className="text-xs leading-relaxed break-all text-muted-foreground">{currentSnippet.hint}</p>
 
-          <pre className="overflow-x-auto rounded-xl border bg-muted/60 p-3 font-mono text-xs leading-relaxed text-foreground">
+          <pre className="max-w-full overflow-x-auto rounded-xl border bg-muted/60 p-3 font-mono text-xs leading-relaxed text-foreground">
             <code>{currentSnippet.code}</code>
           </pre>
 
           {currentSnippet.secondaryCode && (
-            <div className="space-y-1.5 pt-1">
+            <div className="min-w-0 max-w-full space-y-1.5 pt-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] text-muted-foreground">
                   {t('或手动写入 {file}：', { file: currentSnippet.secondaryLabel || '' })}
@@ -366,7 +366,7 @@ function McpGuidePage() {
                   {t('复制')}
                 </Button>
               </div>
-              <pre className="overflow-x-auto rounded-xl border bg-muted/60 p-3 font-mono text-xs leading-relaxed text-foreground">
+              <pre className="max-w-full overflow-x-auto rounded-xl border bg-muted/60 p-3 font-mono text-xs leading-relaxed text-foreground">
                 <code>{currentSnippet.secondaryCode}</code>
               </pre>
             </div>
@@ -380,7 +380,7 @@ function McpGuidePage() {
         desc={t('支持中/英双语关键词检索；传 include_preview=true 可返回 WebP 缩略图供模型直接看图。')}
         className="@lg/section:grid-cols-1"
       >
-        <div className="space-y-3 rounded-2xl bg-background p-4">
+        <div className="min-w-0 max-w-full space-y-3 rounded-2xl bg-background p-4">
           <h3 className="flex items-center gap-1.5 text-sm font-semibold">
             <TerminalIcon className="size-4 text-primary" />
             {t('开放工具列表（8 Tools）')}
@@ -388,7 +388,7 @@ function McpGuidePage() {
 
           <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
             {MCP_TOOL_DOCS.map((tool) => (
-              <div key={tool.name} className="rounded-xl border border-border/70 bg-muted/35 p-3">
+              <div key={tool.name} className="min-w-0 rounded-xl border border-border/70 bg-muted/35 p-3">
                 <code className="text-xs font-semibold text-foreground">{tool.name}</code>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{t(tool.desc)}</p>
                 <div className="mt-2 flex flex-wrap gap-1">
@@ -406,21 +406,21 @@ function McpGuidePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-2 pt-1 md:grid-cols-2">
-            <div className="rounded-xl bg-muted/40 p-3">
+            <div className="min-w-0 rounded-xl bg-muted/40 p-3">
               <div className="text-xs font-semibold">{t('Resources（只读资源）')}</div>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {MCP_RESOURCES.map((uri) => (
-                  <code key={uri} className="rounded bg-background px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  <code key={uri} className="max-w-full break-all rounded bg-background px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                     {uri}
                   </code>
                 ))}
               </div>
             </div>
-            <div className="rounded-xl bg-muted/40 p-3">
+            <div className="min-w-0 rounded-xl bg-muted/40 p-3">
               <div className="text-xs font-semibold">{t('Prompts（内置快捷模板）')}</div>
               <div className="mt-1.5 flex flex-wrap gap-1.5">
                 {MCP_PROMPTS.map((name) => (
-                  <code key={name} className="rounded bg-background px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                  <code key={name} className="max-w-full break-all rounded bg-background px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                     {name}
                   </code>
                 ))}
@@ -432,7 +432,7 @@ function McpGuidePage() {
 
       {/* 4. 对话示例 */}
       <Section title={t('4. 连接后的对话示例')} className="@lg/section:grid-cols-1">
-        <div className="rounded-2xl bg-background p-4">
+        <div className="min-w-0 max-w-full rounded-2xl bg-background p-4">
           <ul className="list-disc space-y-2 pl-4 text-xs leading-relaxed text-muted-foreground">
             <li>{t('「帮我找 3 张国风旗袍角色卡并附预览图，再配一个回眸站姿的 Depth 深度图，输出参考图链接和中文生图提示词。」')}</li>
             <li>{t('「随机抽一套现实穿搭 + 坐姿正面 + CC0 短发人像配方，给我英文生图 Prompt。」')}</li>

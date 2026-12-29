@@ -95,13 +95,26 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="sm" asChild tooltip={t('访问 GitHub 仓库')}>
               <a
-                href="https://github.com/anhao/ai-pose-gallery-zh"
+                href="https://github.com/iiiiiiiiiiiiiKK/ai-pose-gallery-zh"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs text-muted-foreground"
               >
                 <ExternalLinkIcon className="size-3.5" />
-                <span>GitHub · @anhao_ai</span>
+                <span>GitHub · iiiiiiiiiiiiiKK</span>
+              </a>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton size="sm" asChild tooltip={t('访问 X')}>
+              <a
+                href="https://x.com/0xkillcoin"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-muted-foreground"
+              >
+                <ExternalLinkIcon className="size-3.5" />
+                <span>𝕏 · oAdam新新</span>
               </a>
             </SidebarMenuButton>
           </SidebarMenuItem>
